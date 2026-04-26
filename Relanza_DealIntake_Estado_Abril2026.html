@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Relanza Capital — Estado de la Automatización de Intake</title>
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 20mm 18mm 20mm;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000000;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    page-break-after: always;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+  .header {
+    border-bottom: 3px solid #1B5E20;
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+  }
+  .header .brand {
+    font-size: 9pt;
+    letter-spacing: 2px;
+    color: #1B5E20;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 17pt;
+    color: #000000;
+    margin: 4px 0 2px 0;
+    font-weight: bold;
+  }
+  .header .meta {
+    font-size: 9pt;
+    color: #4a4a4a;
+  }
+  h2 {
+    color: #1B5E20;
+    font-size: 12.5pt;
+    margin: 18px 0 8px 0;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #1B5E20;
+    font-weight: bold;
+  }
+  h3 {
+    color: #1B5E20;
+    font-size: 10.5pt;
+    margin: 12px 0 4px 0;
+    font-weight: bold;
+  }
+  p { margin: 0 0 8px 0; }
+  ul {
+    margin: 4px 0 10px 0;
+    padding-left: 18px;
+  }
+  li { margin-bottom: 3px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 12px 0;
+    font-size: 10pt;
+  }
+  th {
+    background-color: #1B5E20;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: bold;
+  }
+  td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #d8d8d8;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background-color: #f4faf5; }
+  .version-row td:first-child {
+    font-weight: bold;
+    color: #1B5E20;
+    white-space: nowrap;
+    width: 22%;
+  }
+  .pill {
+    display: inline-block;
+    background-color: #1B5E20;
+    color: #ffffff;
+    font-size: 8.5pt;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+  .callout {
+    background-color: #f4faf5;
+    border-left: 4px solid #1B5E20;
+    padding: 8px 12px;
+    margin: 8px 0 12px 0;
+    font-size: 10pt;
+  }
+  .footer {
+    margin-top: 14px;
+    padding-top: 6px;
+    border-top: 1px solid #d8d8d8;
+    font-size: 8.5pt;
+    color: #6a6a6a;
+    text-align: right;
+  }
+  .kpi-grid {
+    display: table;
+    width: 100%;
+    border-spacing: 8px 0;
+    margin: 6px 0 10px 0;
+  }
+  .kpi {
+    display: table-cell;
+    width: 33%;
+    background-color: #f4faf5;
+    border: 1px solid #1B5E20;
+    padding: 10px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .kpi .num {
+    color: #1B5E20;
+    font-size: 18pt;
+    font-weight: bold;
+    display: block;
+    line-height: 1.1;
+  }
+  .kpi .lbl {
+    font-size: 9pt;
+    color: #000000;
+    margin-top: 4px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== PÁGINA 1 ============== -->
+<div class="page">
+
+  <div class="header">
+    <div class="brand">Relanza Capital</div>
+    <h1>Automatización de Intake de Deals — Estado actual</h1>
+    <div class="meta">Abril 2026 &nbsp;·&nbsp; Versión vigente: V2.5 &nbsp;·&nbsp; Preparado por Lorena Pinillos</div>
+  </div>
+
+  <h2>1. Resumen ejecutivo</h2>
+  <p>
+    La automatización está operativa desde el <b>8 de abril de 2026</b>. Lee los emails que entran en
+    <b>deals@relanzacapital.com</b>, extrae los datos de cada oportunidad mediante inteligencia artificial
+    y crea el registro correspondiente en Airtable sin intervención manual. Desde el despliegue inicial
+    se han publicado <b>cinco versiones</b> de mejora en menos de tres semanas, centradas en calidad de
+    datos, fiabilidad y cobertura de casos reales.
+  </p>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <span class="num">~90%</span>
+      <span class="lbl">del flujo manual previo<br>cubierto de forma autónoma</span>
+    </div>
+    <div class="kpi">
+      <span class="num">5</span>
+      <span class="lbl">versiones publicadas<br>desde el despliegue inicial</span>
+    </div>
+    <div class="kpi">
+      <span class="num">14</span>
+      <span class="lbl">campos de Airtable<br>rellenados por la IA</span>
+    </div>
+  </div>
+
+  <h2>2. ¿Qué hace hoy la automatización?</h2>
+  <p>El pipeline se ejecuta de forma automática <b>cada hora, de lunes a viernes, entre las 8:00 y las 20:00 (Madrid)</b>.</p>
+
+  <table>
+    <tr>
+      <th style="width:32%;">Tarea</th>
+      <th>Quién la realiza hoy</th>
+    </tr>
+    <tr>
+      <td>Recepción de emails de brokers</td>
+      <td>Buzón <b>deals@relanzacapital.com</b> (Google Group)</td>
+    </tr>
+    <tr>
+      <td>Lectura del email y de los PDFs adjuntos</td>
+      <td>Automatización (PDFs enviados de forma nativa a Claude Sonnet 4.6)</td>
+    </tr>
+    <tr>
+      <td>Extracción de datos del activo</td>
+      <td>Automatización (14 campos: dirección, precio, superficies, unidades, broker, etc.)</td>
+    </tr>
+    <tr>
+      <td>Identificación del broker</td>
+      <td>Automatización (detecta también remitente original en emails reenviados)</td>
+    </tr>
+    <tr>
+      <td>Creación del registro en Airtable</td>
+      <td>Automatización (tabla <i>Deals STAGING</i>, contacto vinculado a tabla <i>Contacts</i>)</td>
+    </tr>
+    <tr>
+      <td>Adjuntar PDFs originales</td>
+      <td>Automatización (subidos a Google Drive y enlazados en Airtable)</td>
+    </tr>
+    <tr>
+      <td>Detección de duplicados</td>
+      <td>Automatización (exacta + fuzzy por superficie / unidades)</td>
+    </tr>
+    <tr>
+      <td>Notificación de deals con datos faltantes</td>
+      <td>Automatización (3 niveles: bloqueante, parcial, informativo)</td>
+    </tr>
+    <tr>
+      <td>Resumen diario y semanal de actividad</td>
+      <td>Automatización (lunes-viernes a las 9:00 y 15:00; semanal lunes a las 9:00)</td>
+    </tr>
+    <tr>
+      <td>Asignación de la nota de mercado (Mark)</td>
+      <td><b>Manual — Max</b> (la IA siempre escribe "4" como valor por defecto)</td>
+    </tr>
+    <tr>
+      <td>Confirmación de duplicados ambiguos</td>
+      <td><b>Semi-manual</b> — la IA pregunta por email y crea el registro al confirmar</td>
+    </tr>
+    <tr>
+      <td>Emails con varios activos en un solo mensaje</td>
+      <td><b>Manual</b> — pendiente en backlog (ver página 3)</td>
+    </tr>
+  </table>
+
+  <div class="callout">
+    <b>Lectura rápida:</b> hoy un email entra y, sin que nadie haga nada, en menos de una hora hay un
+    registro creado en Airtable con todos los datos extraídos, los PDFs adjuntos, el broker vinculado y
+    una notificación enviada. Lo único que sigue requiriendo tu intervención es la nota de mercado y los
+    casos límite (multi-activo y duplicados ambiguos).
+  </div>
+
+  <div class="footer">Relanza Capital · Automatización de Intake · Abril 2026 · Página 1 de 3</div>
+
+</div>
+
+<!-- ============== PÁGINA 2 ============== -->
+<div class="page">
+
+  <div class="header">
+    <div class="brand">Relanza Capital</div>
+    <h1>Evolución por versiones</h1>
+    <div class="meta">De V2.1 (08.04.2026) a V2.5 (24.04.2026)</div>
+  </div>
+
+  <h2>3. Cambios introducidos en cada versión</h2>
+
+  <table>
+    <tr>
+      <th style="width:18%;">Versión</th>
+      <th style="width:18%;">Fecha</th>
+      <th>Principales cambios</th>
+    </tr>
+    <tr class="version-row">
+      <td>V2.1 <span class="pill">Despliegue inicial</span></td>
+      <td>08.04.2026</td>
+      <td>
+        Primer pipeline en producción de staging. Lectura de emails, extracción con IA y escritura en
+        Airtable. Notificaciones a Lorena. Frecuencia: 2 ejecuciones diarias.
+      </td>
+    </tr>
+    <tr class="version-row">
+      <td>V2.2</td>
+      <td>13–16.04.2026</td>
+      <td>
+        Cobertura ampliada y calidad de datos:
+        <ul>
+          <li>Frecuencia subida a <b>cada hora</b> (8:00–20:00, lun-vie).</li>
+          <li>Corrección de números con separador de miles español (8.500.000 €, 950.000 €).</li>
+          <li>Detección inteligente de <b>duplicados</b> con normalización de direcciones.</li>
+          <li><b>Broker</b> creado o vinculado automáticamente en la tabla Contacts.</li>
+          <li>Gestión de <b>datos faltantes en 3 niveles</b> (dirección bloquea; precio/superficie/unidades crean registro y avisan; resto solo se anota).</li>
+          <li>Sistema de <b>"responder NO" para confirmar duplicados</b> ambiguos.</li>
+          <li>Nuevo workflow de <b>resumen diario y semanal</b> con estadísticas y top 3 deals alineados con criterios Relanza.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr class="version-row">
+      <td>V2.3</td>
+      <td>22–24.04.2026</td>
+      <td>
+        Resolución de los 6 errores detectados en el primer test real con 15 propiedades:
+        <ul>
+          <li>Migración a <b>PDFs nativos</b> con Claude Sonnet 4.6 — extracción de tablas en imágenes (unidades, m²) que antes se perdían.</li>
+          <li>Detección de emails <b>reenviados</b>: identifica al broker original y no a quien reenvía (Lorena/Max).</li>
+          <li>Corrección de la suma de superficie bajo rasante a la sobre rasante.</li>
+          <li>Email automático al broker con asunto correcto (deja de decir "Hola Lorena").</li>
+          <li>Email de "dirección no encontrada" incluye contexto del activo y enlace al email original.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr class="version-row">
+      <td>V2.4</td>
+      <td>24.04.2026</td>
+      <td>
+        <b>Adjuntos automáticos</b>: los PDFs originales se suben a Google Drive
+        (<i>AAA_attachments/AAAA-MM-DD/</i>) y se enlazan en el campo <i>Quick attachments</i> de Airtable.
+        Permite consultar el documento original desde la ficha del deal sin volver a Gmail.
+      </td>
+    </tr>
+    <tr class="version-row">
+      <td>V2.5 <span class="pill">Versión vigente</span></td>
+      <td>24.04.2026</td>
+      <td>
+        Corrección crítica detectada en el segundo test real:
+        <ul>
+          <li>Eliminado el <b>falso positivo de rechazo</b> cuando un email era reenviado por Max y la IA lo interpretaba como un descarte.</li>
+          <li>Refuerzo de la regla AG/BG en el prompt para superficies "sobre rasante" vs "bajo rasante".</li>
+          <li>Mejora en la identificación del broker cuando la firma del email viene en formato no estándar.</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+
+  <h2>4. Indicadores de calidad observados</h2>
+  <ul>
+    <li>Tras V2.3 + V2.5, los 6 errores documentados en el test del 22.04 están resueltos.</li>
+    <li>El segundo test (3 emails) confirmó la corrección del falso rechazo y la extracción correcta de superficies y broker.</li>
+    <li>El workflow de resumen diario funciona de forma estable desde el hotfix del 24.04.</li>
+  </ul>
+
+  <div class="footer">Relanza Capital · Automatización de Intake · Abril 2026 · Página 2 de 3</div>
+
+</div>
+
+<!-- ============== PÁGINA 3 ============== -->
+<div class="page">
+
+  <div class="header">
+    <div class="brand">Relanza Capital</div>
+    <h1>Pendientes y próximos pasos</h1>
+    <div class="meta">Hoja de ruta a corto y medio plazo</div>
+  </div>
+
+  <h2>5. Pendientes antes de pasar a producción</h2>
+  <table>
+    <tr>
+      <th style="width:55%;">Tarea</th>
+      <th>Responsable / Estado</th>
+    </tr>
+    <tr>
+      <td>Test final con un nuevo lote de emails reales para validar V2.5</td>
+      <td>Lorena · en curso</td>
+    </tr>
+    <tr>
+      <td>Rotación de claves de API (Anthropic y Airtable)</td>
+      <td>Lorena · pendiente (riesgo de seguridad)</td>
+    </tr>
+    <tr>
+      <td>Sign-off de Max para apuntar al base de Airtable de producción</td>
+      <td><b>Max</b> · pendiente</td>
+    </tr>
+    <tr>
+      <td>Reactivar a Max como destinatario de las notificaciones</td>
+      <td>Lorena · una vez confirmado el sign-off</td>
+    </tr>
+  </table>
+
+  <h2>6. Backlog técnico priorizado</h2>
+  <table>
+    <tr>
+      <th style="width:6%;">#</th>
+      <th style="width:28%;">Mejora</th>
+      <th>Por qué importa</th>
+    </tr>
+    <tr>
+      <td><b>1</b></td>
+      <td>Soporte de <b>varios activos en un solo email</b></td>
+      <td>Hoy el pipeline asume 1 email = 1 activo. Cuando un broker manda 2 ó 3 oportunidades, solo se procesa la primera.</td>
+    </tr>
+    <tr>
+      <td><b>2</b></td>
+      <td><b>Google Maps Places API</b> para direcciones de hoteles</td>
+      <td>Hoy la IA infiere la dirección por nombre + ciudad y a veces falla. Places daría la dirección canónica.</td>
+    </tr>
+    <tr>
+      <td><b>3</b></td>
+      <td>Cruce con el <b>Excel externo de brokers</b> de Relanza</td>
+      <td>Garantizaría que el contacto vinculado coincide con la fuente canónica de brokers.</td>
+    </tr>
+    <tr>
+      <td><b>4</b></td>
+      <td>Estandarización del nomenclátor de direcciones (Calle / C. / Carrer, números vs s/n)</td>
+      <td>Mejoraría la consistencia visual y la detección de duplicados.</td>
+    </tr>
+    <tr>
+      <td><b>5</b></td>
+      <td>Trigger horario del Google Apps Script "Para procesar"</td>
+      <td>Permitiría reenviar masivamente emails históricos sin intervención manual.</td>
+    </tr>
+    <tr>
+      <td><b>6</b></td>
+      <td>Documento de <b>criterios de inversión por tipo de activo y zona</b></td>
+      <td>Alimentaría un segundo prompt para puntuar y rankear los deals automáticamente.</td>
+    </tr>
+  </table>
+
+  <h2>7. Limitaciones conocidas (alcance actual del MVP)</h2>
+  <ul>
+    <li><b>1 email = 1 activo</b> (resolución prevista en backlog #1).</li>
+    <li>PDFs hasta <b>~30 MB</b>; los archivos más grandes se omiten silenciosamente.</li>
+    <li>Direcciones de hoteles dependen del conocimiento de Claude (resolución prevista en backlog #2).</li>
+    <li>El cron está fijado a horario de verano de Madrid; al cambiar a horario de invierno habrá que ajustarlo.</li>
+  </ul>
+
+  <div class="callout">
+    <b>Conclusión.</b> El sistema está listo para una validación final por Max. Una vez resueltos los
+    pendientes de la sección 5, el paso a producción es una operación de cambio de configuración
+    (apuntar a la base productiva de Airtable). El backlog técnico recoge mejoras que aumentarán la
+    cobertura del MVP, pero ninguna es bloqueante para el uso diario en staging.
+  </div>
+
+  <div class="footer">Relanza Capital · Automatización de Intake · Abril 2026 · Página 3 de 3</div>
+
+</div>
+
+</body>
+</html>

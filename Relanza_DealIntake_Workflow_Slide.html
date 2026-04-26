@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Relanza — Workflow de la automatización</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000000;
+    background: #ffffff;
+  }
+  .slide {
+    width: 277mm;
+    height: 190mm;
+    padding: 12mm 14mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---- Header ---- */
+  .header {
+    border-bottom: 3px solid #1B5E20;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+  .brand {
+    font-size: 9pt;
+    letter-spacing: 2px;
+    color: #1B5E20;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: 18pt;
+    color: #000000;
+    margin-top: 2px;
+  }
+  .subtitle {
+    font-size: 10pt;
+    color: #4a4a4a;
+    margin-top: 2px;
+  }
+
+  /* ---- Flow ---- */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    flex: 1;
+    margin-top: 12px;
+  }
+  .col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border: 1.5px solid #1B5E20;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .col .step-num {
+    background: #1B5E20;
+    color: #ffffff;
+    font-size: 9pt;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  .col .actor {
+    background: #f4faf5;
+    padding: 8px 12px;
+    border-bottom: 1px solid #1B5E20;
+  }
+  .col .actor .who {
+    font-size: 9pt;
+    color: #1B5E20;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .col .actor .title {
+    font-size: 13pt;
+    color: #000000;
+    font-weight: bold;
+    margin-top: 2px;
+  }
+  .col .body {
+    padding: 10px 12px;
+    flex: 1;
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+  .col .body p { margin-bottom: 6px; }
+  .col .body ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .col .body ul li {
+    padding: 3px 0 3px 16px;
+    position: relative;
+  }
+  .col .body ul li::before {
+    content: "▸";
+    color: #1B5E20;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+  }
+  .col .body .highlight {
+    background: #1B5E20;
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 10pt;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .col .body .small {
+    font-size: 8.5pt;
+    color: #4a4a4a;
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  /* ---- Arrows between columns ---- */
+  .arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    color: #1B5E20;
+    font-size: 28pt;
+    font-weight: bold;
+  }
+
+  /* ---- Footer band ---- */
+  .footer-band {
+    margin-top: 10px;
+    background: #f4faf5;
+    border-left: 4px solid #1B5E20;
+    padding: 8px 12px;
+    font-size: 9.5pt;
+  }
+  .footer-band b { color: #1B5E20; }
+
+  .page-foot {
+    margin-top: 6px;
+    font-size: 8pt;
+    color: #6a6a6a;
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+
+<div class="slide">
+
+  <div class="header">
+    <div class="brand">Relanza Capital</div>
+    <h1>Cómo funciona la automatización del intake de deals</h1>
+    <div class="subtitle">Qué tiene que hacer Max &nbsp;·&nbsp; qué hace el sistema &nbsp;·&nbsp; qué hay que revisar después</div>
+  </div>
+
+  <div class="flow">
+
+    <!-- ====== COLUMNA 1 — MAX ENVÍA ====== -->
+    <div class="col">
+      <div class="step-num">Paso 1</div>
+      <div class="actor">
+        <div class="who">Acción de Max</div>
+        <div class="title">Reenvía el email del broker</div>
+      </div>
+      <div class="body">
+        <div class="highlight">→ deals@relanzacapital.com</div>
+        <p>Cuando recibas una oportunidad de un broker en tu correo, simplemente reenvíala al buzón:</p>
+        <ul>
+          <li>Reenvío directo (botón <i>Forward</i>) <b>con el PDF adjunto</b>.</li>
+          <li>No hace falta cambiar el asunto ni añadir texto.</li>
+          <li>El sistema detecta que el email viene reenviado e identifica al broker original.</li>
+        </ul>
+        <p class="small">Alternativa: aplicar la etiqueta de Gmail "Para procesar" al email original (reenvío masivo automático — pendiente de activar el trigger horario).</p>
+      </div>
+    </div>
+
+    <div class="arrow">▶</div>
+
+    <!-- ====== COLUMNA 2 — AUTOMATIZACIÓN ====== -->
+    <div class="col">
+      <div class="step-num">Paso 2</div>
+      <div class="actor">
+        <div class="who">Lo hace el sistema</div>
+        <div class="title">Procesa y crea el registro</div>
+      </div>
+      <div class="body">
+        <div class="highlight">Cada hora · Lun-Vie · 8:00–20:00</div>
+        <ul>
+          <li>Lee el email y los PDFs adjuntos.</li>
+          <li>Claude extrae 14 campos del activo (dirección, precio, superficies, unidades…).</li>
+          <li>Identifica al <b>broker original</b> aunque el email venga reenviado.</li>
+          <li>Comprueba si el deal ya existe (detección de duplicados).</li>
+          <li>Crea el registro en Airtable <b>Deals STAGING</b>.</li>
+          <li>Vincula al broker en la tabla <b>Contacts</b>.</li>
+          <li>Sube los PDFs a Drive y los enlaza en <i>Quick attachments</i>.</li>
+          <li>Envía notificación con el resumen del deal.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="arrow">▶</div>
+
+    <!-- ====== COLUMNA 3 — MAX REVISA ====== -->
+    <div class="col">
+      <div class="step-num">Paso 3</div>
+      <div class="actor">
+        <div class="who">Revisión de Max</div>
+        <div class="title">Valida y puntúa en Airtable</div>
+      </div>
+      <div class="body">
+        <div class="highlight">Airtable → Deals STAGING</div>
+        <ul>
+          <li>Abre el registro recién creado.</li>
+          <li>Revisa los campos extraídos y los PDFs adjuntos.</li>
+          <li>Asigna la <b>nota de mercado (Mark)</b> — el sistema deja "4" por defecto.</li>
+          <li>Si la notificación avisa de <b>datos faltantes</b>, completa los campos o pide la información al broker (la IA prepara el borrador del email).</li>
+          <li>Si hay un <b>duplicado ambiguo</b>, basta con responder <b>"NO"</b> al email de aviso para crear el registro.</li>
+        </ul>
+        <p class="small">Resumen diario a las 9:00 y 15:00 con la lista completa de deals procesados y el top 3 más alineado con los criterios Relanza.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-band">
+    <b>En una frase:</b> Max reenvía el email a <b>deals@relanzacapital.com</b>, el sistema crea el registro en Airtable en menos de una hora, y Max solo tiene que entrar a validar y poner la nota de mercado.
+  </div>
+
+  <div class="page-foot">Relanza Capital · Workflow de la automatización · Abril 2026 (V2.5)</div>
+
+</div>
+
+</body>
+</html>
