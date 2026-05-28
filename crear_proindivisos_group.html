@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crear proindivisos@relanzacapital.com — Guía paso a paso</title>
+<style>
+  :root {
+    --blue: #1a73e8;
+    --blue-dark: #1557b0;
+    --blue-bg: #e8f0fe;
+    --gray-50: #f8f9fa;
+    --gray-100: #f1f3f4;
+    --gray-200: #e8eaed;
+    --gray-300: #dadce0;
+    --gray-600: #5f6368;
+    --gray-800: #3c4043;
+    --gray-900: #202124;
+    --green: #1e8e3e;
+    --yellow-bg: #fef7e0;
+    --yellow-border: #f9ab00;
+    --red-bg: #fce8e6;
+    --red-border: #d93025;
+    --radius: 8px;
+    --shadow: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--gray-900);
+    background: var(--gray-50);
+    margin: 0;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 2px solid var(--gray-200);
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 500;
+    margin: 0 0 12px;
+    color: var(--gray-900);
+  }
+  h1 code {
+    background: var(--blue-bg);
+    color: var(--blue-dark);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 28px;
+  }
+  .subtitle {
+    color: var(--gray-600);
+    font-size: 16px;
+    margin: 0;
+  }
+  .toc {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 40px;
+  }
+  .toc h3 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    letter-spacing: 0.5px;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .toc li {
+    margin: 6px 0;
+  }
+  .toc a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+  .toc a:hover { text-decoration: underline; }
+
+  .callout {
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 24px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .callout.warning {
+    background: var(--yellow-bg);
+    border-left: 4px solid var(--yellow-border);
+  }
+  .callout.danger {
+    background: var(--red-bg);
+    border-left: 4px solid var(--red-border);
+  }
+  .callout.info {
+    background: var(--blue-bg);
+    border-left: 4px solid var(--blue);
+  }
+  .callout-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .callout-body {
+    flex: 1;
+  }
+  .callout strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .step {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+    margin: 24px 0;
+    position: relative;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .step-number {
+    width: 40px;
+    height: 40px;
+    background: var(--blue);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .step-header h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+  }
+  .step p { margin: 12px 0; }
+  .step code {
+    background: var(--gray-100);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Roboto Mono', Consolas, Monaco, monospace;
+    font-size: 14px;
+  }
+
+  /* Mockup styles — these emulate Google Admin Console UI */
+  .mockup {
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius);
+    margin: 20px 0;
+    overflow: hidden;
+    background: white;
+    box-shadow: var(--shadow);
+  }
+  .mockup-bar {
+    background: white;
+    border-bottom: 1px solid var(--gray-200);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--gray-600);
+  }
+  .mockup-bar .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gray-300);
+  }
+  .mockup-bar .url {
+    background: var(--gray-100);
+    padding: 4px 12px;
+    border-radius: 12px;
+    flex: 1;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+  }
+  .mockup-content {
+    padding: 24px;
+    background: var(--gray-50);
+  }
+
+  /* Admin console sidebar mockup */
+  .admin-layout {
+    display: flex;
+    background: white;
+    min-height: 240px;
+  }
+  .admin-sidebar {
+    width: 220px;
+    background: white;
+    border-right: 1px solid var(--gray-200);
+    padding: 12px 0;
+  }
+  .admin-main {
+    flex: 1;
+    padding: 24px;
+    background: var(--gray-50);
+  }
+  .nav-item {
+    padding: 10px 20px;
+    font-size: 14px;
+    color: var(--gray-800);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .nav-item.active {
+    background: var(--blue-bg);
+    color: var(--blue-dark);
+    font-weight: 500;
+    border-right: 3px solid var(--blue);
+  }
+  .nav-item .icon {
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    opacity: 0.7;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .nav-item.highlight {
+    box-shadow: 0 0 0 2px var(--yellow-border);
+    background: var(--yellow-bg);
+    border-radius: 4px;
+    margin: 2px 8px;
+  }
+
+  /* Form mockup */
+  .form-field {
+    margin: 16px 0;
+  }
+  .form-label {
+    display: block;
+    font-size: 13px;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--gray-300);
+    border-radius: 4px;
+    font-size: 14px;
+    background: white;
+    font-family: inherit;
+  }
+  .form-input.filled {
+    border-color: var(--blue);
+    color: var(--gray-900);
+  }
+  .form-input.disabled {
+    background: var(--gray-100);
+    color: var(--gray-600);
+  }
+  .form-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .form-row .at {
+    color: var(--gray-600);
+    font-size: 14px;
+  }
+  .form-row .form-input { flex: 1; }
+  .btn {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .btn.secondary {
+    background: white;
+    color: var(--blue);
+    border: 1px solid var(--gray-300);
+  }
+  .btn.highlight {
+    box-shadow: 0 0 0 3px var(--yellow-border);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 3px var(--yellow-border); }
+    50% { box-shadow: 0 0 0 5px rgba(249, 171, 0, 0.4); }
+  }
+
+  /* Settings rows */
+  .setting-row {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-label {
+    font-size: 14px;
+    color: var(--gray-800);
+  }
+  .setting-value {
+    font-size: 14px;
+    color: var(--blue-dark);
+    font-weight: 500;
+    padding: 4px 12px;
+    background: var(--blue-bg);
+    border-radius: 12px;
+  }
+  .setting-value.critical {
+    background: var(--yellow-bg);
+    color: #b06000;
+    border: 1px solid var(--yellow-border);
+  }
+
+  /* Member chip */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gray-100);
+    padding: 6px 12px 6px 6px;
+    border-radius: 16px;
+    margin: 4px 4px 4px 0;
+    font-size: 13px;
+  }
+  .avatar {
+    width: 24px;
+    height: 24px;
+    background: var(--blue);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* Email preview mockup */
+  .email-preview {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 16px 0;
+  }
+  .email-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .email-subject {
+    font-weight: 500;
+    font-size: 16px;
+    margin: 0 0 8px;
+  }
+  .email-meta {
+    font-size: 13px;
+    color: var(--gray-600);
+  }
+  .email-body {
+    padding: 20px;
+    font-size: 14px;
+    color: var(--gray-800);
+  }
+
+  .checklist {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin: 32px 0;
+  }
+  .checklist h2 { margin-top: 0; }
+  .checklist ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .checklist li {
+    padding: 10px 0;
+    padding-left: 32px;
+    position: relative;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '☐';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    font-size: 20px;
+    color: var(--gray-600);
+  }
+
+  footer {
+    text-align: center;
+    color: var(--gray-600);
+    font-size: 13px;
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--gray-200);
+  }
+
+  .arrow {
+    color: var(--gray-600);
+    margin: 0 6px;
+  }
+
+  .breadcrumb {
+    font-size: 13px;
+    color: var(--gray-600);
+    margin-bottom: 16px;
+    font-family: 'Roboto Mono', monospace;
+  }
+  .breadcrumb strong {
+    color: var(--gray-900);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <h1>Crear <code>proindivisos@relanzacapital.com</code></h1>
+  <p class="subtitle">Google Group con la misma arquitectura que <code>deals@</code></p>
+</header>
+
+<div class="callout danger">
+  <span class="callout-icon">🔴</span>
+  <div class="callout-body">
+    <strong>Recordatorio importante (SPOF de deals@)</strong>
+    El grupo <code>deals@</code> entrega solo a la cuenta de Max, lo que crea un punto único de fallo: si Max revoca el OAuth o cambia contraseña, el pipeline muere. Si este nuevo grupo va a usarse para automatización también, considera <strong>añadirte a ti también como miembro</strong> desde el principio (paso 5 abajo). No fixea el SPOF del todo pero al menos verás los emails.
+  </div>
+</div>
+
+<div class="toc">
+  <h3>Pasos</h3>
+  <ol>
+    <li><a href="#prereq">Antes de empezar</a></li>
+    <li><a href="#step-1">Abrir Google Admin Console</a></li>
+    <li><a href="#step-2">Navegar a Directorio → Grupos</a></li>
+    <li><a href="#step-3">Crear grupo nuevo</a></li>
+    <li><a href="#step-4">Configurar permisos de acceso</a></li>
+    <li><a href="#step-5">Añadir miembros</a></li>
+    <li><a href="#step-6">Permitir email externo (CRÍTICO)</a></li>
+    <li><a href="#step-7">Verificar con email de prueba</a></li>
+    <li><a href="#checklist">Checklist final</a></li>
+  </ol>
+</div>
+
+<section class="step" id="prereq">
+  <div class="step-header">
+    <div class="step-number">0</div>
+    <h2>Antes de empezar</h2>
+  </div>
+  <p>Necesitas:</p>
+  <ul>
+    <li>Cuenta con <strong>permisos de Admin</strong> sobre el dominio <code>relanzacapital.com</code> (la misma que creó <code>deals@</code>).</li>
+    <li>Saber a quién va a entregar este email: <strong>solo Max</strong> (igual que deals@), <strong>solo tú</strong>, o <strong>ambos</strong>. Decidir antes para no improvisar en el paso 5.</li>
+    <li>~10 minutos sin interrupciones.</li>
+  </ul>
+  <div class="callout info">
+    <span class="callout-icon">💡</span>
+    <div class="callout-body">
+      <strong>Mi recomendación</strong>
+      Añade a ambos (Max + tú) como miembros. Cuesta lo mismo y elimina riesgo de "no veo los emails de proindivisos hasta el lunes".
+    </div>
+  </div>
+</section>
+
+<section class="step" id="step-1">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <h2>Abrir Google Admin Console</h2>
+  </div>
+  <p>Ve a <a href="https://admin.google.com" target="_blank">admin.google.com</a> con la cuenta admin del dominio.</p>
+
+  <div class="mockup">
+    <div class="mockup-bar">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="url">https://admin.google.com/ac/home</div>
+    </div>
+    <div class="mockup-content">
+      <div style="background:white; padding:20px; border-radius:6px; border:1px solid var(--gray-200);">
+        <div style="font-size:20px; color:var(--blue); margin-bottom:8px;">Google Admin</div>
+        <div style="color:var(--gray-600); font-size:14px;">Consola de administración · relanzacapital.com</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <span class="callout-icon">⚠️</span>
+    <div class="callout-body">
+      Si no tienes acceso de admin, este paso no funcionará. Habla con quien configuró Google Workspace inicialmente.
+    </div>
+  </div>
+</section>
+
+<section class="step" id="step-2">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <h2>Navegar a Directorio → Grupos</h2>
+  </div>
+  <p class="breadcrumb">Menú lateral <span class="arrow">›</span> <strong>Directorio</strong> <span class="arrow">›</span> <strong>Grupos</strong></p>
+
+  <div class="mockup">
+    <div class="admin-layout">
+      <div class="admin-sidebar">
+        <div class="nav-item"><span class="icon"></span> Inicio</div>
+        <div class="nav-item"><span class="icon"></span> Usuarios</div>
+        <div class="nav-item active highlight"><span class="icon"></span> Directorio</div>
+        <div class="nav-item" style="padding-left:48px;">↳ Usuarios</div>
+        <div class="nav-item active highlight" style="padding-left:48px;">↳ <strong>Grupos</strong></div>
+        <div class="nav-item" style="padding-left:48px;">↳ Unidades organizativas</div>
+        <div class="nav-item"><span class="icon"></span> Apps</div>
+        <div class="nav-item"><span class="icon"></span> Seguridad</div>
+      </div>
+      <div class="admin-main">
+        <div style="font-size:20px; margin-bottom:16px;">Grupos</div>
+        <div style="background:white; padding:16px; border-radius:6px; border:1px solid var(--gray-200);">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-size:14px; color:var(--gray-600);">3 grupos</div>
+            <button class="btn highlight">+ Crear grupo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p>Verás la lista de grupos existentes (incluyendo <code>deals@</code>). Pulsa <strong>Crear grupo</strong> arriba a la derecha.</p>
+</section>
+
+<section class="step" id="step-3">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <h2>Crear grupo nuevo — Información básica</h2>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-content">
+      <div style="background:white; padding:28px; border-radius:6px; max-width:520px; margin:0 auto;">
+        <div style="font-size:18px; margin-bottom:24px;">Información del grupo</div>
+
+        <div class="form-field">
+          <label class="form-label">Nombre *</label>
+          <input class="form-input filled" value="Proindivisos">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Descripción</label>
+          <input class="form-input filled" value="Buzón para deals de proindivisos">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Email del grupo *</label>
+          <div class="form-row">
+            <input class="form-input filled" value="proindivisos" style="max-width:220px;">
+            <span class="at">@</span>
+            <input class="form-input disabled" value="relanzacapital.com" disabled>
+          </div>
+        </div>
+
+        <div style="margin-top:24px; text-align:right;">
+          <button class="btn secondary">Cancelar</button>
+          <button class="btn highlight" style="margin-left:8px;">Siguiente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">📝</span>
+    <div class="callout-body">
+      <strong>Valores exactos</strong>
+      <ul style="margin:8px 0 0; padding-left:20px;">
+        <li>Nombre: <code>Proindivisos</code></li>
+        <li>Email del grupo: <code>proindivisos</code> (el dominio se autocompleta)</li>
+        <li>Descripción: libre — sugerencia: <em>"Buzón para deals de proindivisos enviados por brokers"</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="step-4">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <h2>Configurar permisos de acceso</h2>
+  </div>
+  <p>En la siguiente pantalla, elige <strong>Tipo de acceso → Personalizado</strong> y configura como sigue:</p>
+
+  <div class="mockup">
+    <div class="mockup-content">
+      <div style="background:white; padding:28px; border-radius:6px;">
+        <div style="font-size:18px; margin-bottom:8px;">Configuración de acceso</div>
+        <div style="color:var(--gray-600); font-size:13px; margin-bottom:20px;">Tipo: <strong>Personalizado</strong></div>
+
+        <div class="setting-row">
+          <span class="setting-label">¿Quién puede unirse al grupo?</span>
+          <span class="setting-value">Solo invitados</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">¿Quién puede ver las conversaciones?</span>
+          <span class="setting-value">Miembros del grupo</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">¿Quién puede publicar?</span>
+          <span class="setting-value critical">Cualquiera en la web 🔑</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">¿Quién puede ver miembros?</span>
+          <span class="setting-value">Administradores</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <span class="callout-icon">🔑</span>
+    <div class="callout-body">
+      <strong>CRÍTICO — "Quién puede publicar"</strong>
+      Debe ser <strong>"Cualquiera en la web"</strong> (Anyone on the web). Si lo dejas en "Miembros del grupo", los brokers externos NO podrán enviar emails y el grupo será inútil para automatización. Es el mismo setting que tiene <code>deals@</code>.
+    </div>
+  </div>
+</section>
+
+<section class="step" id="step-5">
+  <div class="step-header">
+    <div class="step-number">5</div>
+    <h2>Añadir miembros</h2>
+  </div>
+  <p>Tras crear el grupo, Admin te lleva a la pantalla del grupo. Pulsa <strong>Añadir miembros</strong>.</p>
+
+  <div class="mockup">
+    <div class="mockup-content">
+      <div style="background:white; padding:24px; border-radius:6px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <div>
+            <div style="font-size:18px;">Proindivisos</div>
+            <div style="font-size:13px; color:var(--gray-600);">proindivisos@relanzacapital.com</div>
+          </div>
+          <button class="btn highlight">+ Añadir miembros</button>
+        </div>
+
+        <div style="border-top:1px solid var(--gray-200); padding-top:16px;">
+          <div style="font-size:13px; color:var(--gray-600); margin-bottom:12px;">Miembros (2)</div>
+          <div class="chip">
+            <span class="avatar">M</span>
+            max@relanzacapital.com
+            <span style="color:var(--gray-600); margin-left:8px;">· Miembro</span>
+          </div>
+          <div class="chip">
+            <span class="avatar">L</span>
+            lorena.pinillos@relanzacapital.com
+            <span style="color:var(--gray-600); margin-left:8px;">· Miembro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <span class="callout-icon">👥</span>
+    <div class="callout-body">
+      <strong>Decisión clave</strong>
+      Si solo añades a Max, replicas el SPOF de <code>deals@</code>. Si te añades a ti también, los emails llegan a las dos mailboxes (Gmail copia el mensaje en cada miembro). <strong>Recomendado: ambos como Miembro</strong> (no Manager ni Owner — Member basta para recibir).
+    </div>
+  </div>
+</section>
+
+<section class="step" id="step-6">
+  <div class="step-header">
+    <div class="step-number">6</div>
+    <h2>Permitir email externo (verificación)</h2>
+  </div>
+  <p>Ve a <strong>groups.google.com</strong> (no Admin), abre el grupo, y entra a <strong>Configuración del grupo → Políticas de publicación</strong>. Verifica:</p>
+
+  <div class="mockup">
+    <div class="mockup-bar">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="url">https://groups.google.com/.../settings</div>
+    </div>
+    <div class="mockup-content">
+      <div style="background:white; padding:24px; border-radius:6px;">
+        <div style="font-size:16px; margin-bottom:16px;">Políticas de publicación</div>
+
+        <div class="setting-row">
+          <span class="setting-label">Permitir mensajes de remitentes externos</span>
+          <span class="setting-value critical">Activado ✓</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Moderación de mensajes</span>
+          <span class="setting-value">Sin moderación</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Mensajes de remitentes nuevos</span>
+          <span class="setting-value">Permitir</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <span class="callout-icon">⚙️</span>
+    <div class="callout-body">
+      <strong>Si "moderación de mensajes" está activada</strong>
+      Desactívala. Si no, cada email entrante esperará aprobación manual y la automatización futura no recibirá nada hasta que alguien lo apruebe.
+    </div>
+  </div>
+</section>
+
+<section class="step" id="step-7">
+  <div class="step-header">
+    <div class="step-number">7</div>
+    <h2>Verificar con email de prueba</h2>
+  </div>
+  <p>Desde una cuenta personal externa (Gmail personal, por ejemplo, NO desde @relanzacapital.com), envía un email de prueba:</p>
+
+  <div class="email-preview">
+    <div class="email-header">
+      <div class="email-subject">Test — proindivisos group</div>
+      <div class="email-meta">
+        <strong>Para:</strong> proindivisos@relanzacapital.com<br>
+        <strong>De:</strong> tu.email.personal@gmail.com
+      </div>
+    </div>
+    <div class="email-body">
+      Mensaje de prueba para verificar que el grupo recibe correo externo.
+    </div>
+  </div>
+
+  <p>Resultado esperado: el email llega a las bandejas de <strong>todos los miembros</strong> que añadiste en el paso 5 (Max y/o tú).</p>
+
+  <div class="callout warning">
+    <span class="callout-icon">🚨</span>
+    <div class="callout-body">
+      <strong>Si rebota o no llega</strong>
+      <ul style="margin:8px 0 0; padding-left:20px;">
+        <li>Si recibes "Address not found" → el grupo aún no está propagado (espera 5-10 min) o el email del grupo está mal escrito.</li>
+        <li>Si no rebota pero no llega → revisa "Quién puede publicar" (paso 4) y "Permitir externos" (paso 6).</li>
+        <li>Si llega solo a Max y no a ti → no te añadiste como miembro en el paso 5.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="checklist" id="checklist">
+  <h2>✅ Checklist final</h2>
+  <ul>
+    <li>Grupo <code>proindivisos@relanzacapital.com</code> creado en Admin Console</li>
+    <li>Tipo de acceso: <strong>Personalizado</strong></li>
+    <li>"¿Quién puede publicar?" = <strong>Cualquiera en la web</strong></li>
+    <li>Moderación de mensajes: <strong>Desactivada</strong></li>
+    <li>Miembros añadidos (Max + Lorena, o según decisión)</li>
+    <li>Email de prueba desde cuenta externa recibido correctamente</li>
+    <li>Notificado a Max que el grupo existe (para que no le sorprenda recibir emails)</li>
+  </ul>
+</div>
+
+<div class="callout info">
+  <span class="callout-icon">🔄</span>
+  <div class="callout-body">
+    <strong>¿Y si después quieres conectar este email al pipeline de automatización?</strong>
+    Habría que decidir si va a la misma pipeline de <code>deals@</code> (filtro adicional en el query Gmail, mismo Airtable base) o si tendrá su propio flujo separado. Esa decisión la dejamos para cuando el grupo esté creado y funcionando.
+  </div>
+</div>
+
+<footer>
+  Documento generado para Lorena Pinillos · Relanza Capital<br>
+  Mockups ilustrativos — la UI real de Google Admin puede variar ligeramente.
+</footer>
+
+</div>
+
+</body>
+</html>
